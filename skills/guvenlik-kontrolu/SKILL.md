@@ -1,62 +1,66 @@
 ---
 name: guvenlik-kontrolu
-description: Web, mobil ve API projelerinde 14 maddelik güvenlik kontrolünü uygular (yetki, IDOR, API anahtarı, fiyat, girdi doğrulama, webhook, kupon, rol, giriş kodu, prompt injection, XSS, dosya yükleme, .env, SQL injection). Yeni bir uygulama kurarken, backend, API, giriş, ödeme, form, dosya yükleme, veritabanı veya AI bot kodu yazarken ya da değiştirirken, kullanıcı güvenlikten söz etmese bile kullan. Ayrıca "güvenli mi", "güvenlik kontrolü yap", "yayına hazır mı", "is this secure", "security check", "before I deploy" gibi isteklerde kullan. Yalnızca görünüm, metin veya animasyon değişikliklerinde kullanma.
+description: Applies a 14-point security check to web, mobile and API projects (authorization, IDOR, API keys, prices, input validation, webhooks, coupons, roles, login codes, prompt injection, XSS, file uploads, .env, SQL/NoSQL injection). Use when creating an app, or when writing or changing backend, API, login, payment, form, upload, database, WebSocket or AI bot code, even if the user does not mention security. Also use for requests such as "is this secure", "security check", "audit this project", "ready to deploy?", "güvenli mi", "güvenlik kontrolü yap" or "yayına hazır mı". Do not use for changes that only affect styling, copy or animation.
 ---
 
-# Güvenlik kontrolü
+# Security check
 
-Temel ilke: istemciden gelen hiçbir şeye güvenme. Kullanıcı isteğin tamamını değiştirebilir, bu yüzden yetki, fiyat ve doğrulama kararlarını sunucu verir.
+Core principle: trust nothing that comes from the client. A user can change every part of a request, so the server decides permissions, prices and validity.
 
-## 14 kontrol
+Write the report and any questions in the user's language.
 
-Kritik olanlar **K** ile işaretli.
+## The 14 checks
 
-1. **K** Admin: her sayfa ve API ucunda yetki sunucuda kontrol edilir.
-2. **K** Kayıt id'si: okuma, değiştirme ve silmede kaydın kullanıcıya ait olduğu doğrulanır.
-3. **K** API anahtarı: gizli anahtar yalnızca backend'dedir.
-4. **K** Fiyat: fiyat ve toplam sunucuda hesaplanır.
-5. Girdi: tür ve sınırlar sunucuda doğrulanır (eksi, sıfır, aşırı büyük).
-6. **K** Webhook: imza doğrulanır, aynı olay bir kez işlenir.
-7. Kupon: kontrol ve kullanım tek atomik işlemdir.
-8. **K** Rol: istekten alınmaz, sunucuda atanır.
-9. Giriş kodu: deneme sınırı ve geçici kilit vardır.
-10. AI bot: çıktısı güvenilmez sayılır, araçları kullanıcının yetkisiyle sınırlıdır.
-11. XSS: kullanıcı içeriği ekrana basılırken escape edilir.
-12. Dosya yükleme: tür içerikten belirlenir, dosya ana domainden ayrı saklanır.
-13. **K** `.env`: `.gitignore`'dadır, sızan anahtar iptal edilip yenilenir.
-14. **K** SQL: bütün sorgular parametrelidir.
+Critical checks are marked **C**.
 
-Sorun açıklaması, kod örneği veya test adımı gerektiğinde [references/kontrol-listesi.md](references/kontrol-listesi.md) dosyasında ilgili maddeyi oku.
+1. **C** Admin: every page and API endpoint checks permission on the server.
+2. **C** Record ids: reading, changing and deleting a record all verify that the user may access it.
+3. **C** API keys: secret keys exist only on the backend, with no fallback value in the code.
+4. **C** Prices: the server calculates prices and totals.
+5. Input: the server validates types and limits (negative, zero, huge).
+6. **C** Webhooks: signatures are verified and each event is processed once.
+7. Coupons: checking and redeeming happen in one atomic operation.
+8. **C** Roles: never taken from the request, always assigned by the server.
+9. Login: passwords and codes have an attempt limit per account and a temporary lockout.
+10. AI bots: output is untrusted, and tools run with the current user's permissions.
+11. XSS: user content is escaped on output, and user-supplied links allow only `https:` or `http:`.
+12. Uploads: the type is detected from the content, and files are stored off the main domain.
+13. **C** `.env`: listed in `.gitignore`, and any leaked key is revoked and replaced.
+14. **C** Queries: SQL is parameterized, and NoSQL filters accept only expected types.
 
-## Hangi durumda ne yapılır?
+For the reasoning, code examples or test steps behind a check, read its entry in [references/checklist.md](references/checklist.md).
 
-### Kod yazarken veya değiştirirken
+## What to do
 
-1. İşin dokunduğu maddeleri belirle. Projede karşılığı olmayan özellikleri sırf liste için ekleme.
-2. Korumayı özellikle birlikte yaz, sonraya bırakma. Projenin mevcut kütüphanelerini ve kalıplarını kullan.
-3. Bitirmeden önce ilgili maddeleri kodda doğrula. Projede test altyapısı varsa reddedilmesi gereken durum için test ekle (örneğin başka kullanıcının kaydı `403` veya `404` döner).
-4. Dokunmadığın kodda açık görürsen düzeltmeden bildir. Kullanıcı kapsam dışı değişikliği beklemiyor olabilir.
+### When writing or changing code
 
-### Var olan projeyi denetlerken
+1. Identify the checks the work touches. Do not add features the project does not have just to satisfy the list.
+2. Build the protection together with the feature, using the project's existing libraries and patterns.
+3. Verify the relevant checks in the code before finishing. If the project has tests, add one for the case that must be rejected (for example, another user's record returns `403` or `404`).
+4. If you notice a flaw in code you were not asked to touch, report it instead of fixing it. The user may not expect changes outside the request.
 
-1. Önce giriş noktalarını çıkar: API uçları, sunucu eylemleri, webhook'lar, formlar, yüklemeler, veritabanı sorguları ve erişim kuralları.
-2. 14 maddeyi tek tek bu noktalarla karşılaştır. Bir ucun güvenli olması diğerlerinin de güvenli olduğunu göstermez.
-3. Raporu ver. Kullanıcı düzeltme istemediyse kodu değiştirme.
+### When auditing an existing project
 
-## Rapor
+1. List the entry points first: API endpoints, server actions, WebSocket and other realtime events, webhooks, forms, uploads, database queries and access rules. Include less obvious ones such as batch, compare, comment and reaction endpoints. Protection is often missing there while the main endpoints are fine.
+2. Compare all 14 checks with every entry point. One safe endpoint says nothing about the others.
+3. Where it is cheap and safe, confirm a suspected flaw by running the code locally with test data. State which findings were confirmed this way and which come from reading the code.
+4. Deliver the report. Do not change the code unless the user asked for fixes.
 
-Denetimde 14 maddenin hepsini, kod yazarken yalnızca ilgili olanları yaz. Önce açıkları, kritikten başlayarak sırala:
+## Report
 
-| # | Kontrol | Durum | Kanıt | Öneri |
+Cover all 14 checks in an audit, and only the relevant ones when writing code. List flaws first, most serious first:
+
+| # | Check | Status | Evidence | Recommendation |
 |---|---|---|---|---|
-| 2 | Kayıt id'si | Açık var | `api/orders.ts:42` | Sorguya `user_id` koşulu ekle |
+| 2 | Record ids | Flaw | `api/orders.ts:42` | Add a `user_id` condition to the query |
 
-Durum şunlardan biridir: **Güvenli**, **Açık var**, **Uygulanamaz**, **Doğrulanamadı**.
+Status is one of: **Safe**, **Flaw**, **Not applicable**, **Could not verify**.
 
-- "Güvenli" demek için korumayı kodda görmüş ol ve satırını göster. Göremediysen, örneğin ayar bir panelde duruyorsa, "Doğrulanamadı" yaz ve neye bakılacağını söyle. Yanlış bir "güvenli", hiç bakmamaktan daha zararlıdır.
-- Projeye "tamamen güvenli" deme. Liste CSRF, bağımlılık açıkları ve parola saklama gibi konuları kapsamaz. Bunlarda bariz bir sorun görürsen ayrıca belirt.
+- Say "Safe" only if you saw the protection in the code, and cite the line. If you could not see it, for example because the setting lives in a dashboard, say "Could not verify" and name what to look at. A false "safe" does more harm than not checking.
+- Judge severity by real impact in this project. A critical check can have a minor flaw, and the reverse.
+- Never call a project "completely secure". The list does not cover topics such as CSRF, vulnerable dependencies and password storage. Mention obvious problems there separately.
 
-## Dikkat
+## Care
 
-- Gizli bir anahtar bulursan değerini yazma, yalnızca yerini söyle. Rapor ve sohbet kayıtları da sızıntı kaynağı olabilir. Anahtarın iptal edilip yenilenmesini öner.
-- Saldırı denemelerini yalnızca kullanıcının yerel veya test ortamında yap. Canlı sistemde deneme gerçek veriyi bozabilir, önce sor.
+- If you find a secret, give its location but never its value, because reports and chat logs can leak too. Recommend revoking and replacing it.
+- Try attacks only in the user's local or test environment. On a live system they can damage real data, so ask first.

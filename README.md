@@ -40,7 +40,7 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force guvenlik-kontrol-listesi\skills\guvenlik-kontrolu "$HOME\.claude\skills\"
 ```
 
-Ardından projende `/guvenlik-kontrolu` yaz. Skill, ilgili kod yazılırken kendiliğinden de devreye girebilir.
+Ardından projende `/guvenlik-kontrolu` yaz. Skill, ilgili kod yazılırken kendiliğinden de devreye girebilir. Talimatları İngilizcedir, raporu ise senin dilinde yazar.
 
 Testleri yalnızca kendi uygulamanda veya açık izin aldığın sistemlerde yap.
 
