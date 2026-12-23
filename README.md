@@ -1,30 +1,30 @@
-# Güvenlik kontrol listesi
+# Web app security checklist
 
-Web uygulamanı yayına almadan önce bakman gereken 14 güvenlik kontrolü. Özellikle yapay zekâ yardımıyla hızlıca yazılmış ("vibe-coded") projeler için hazırlandı.
+14 security checks to go through before you launch your web app. Made especially for projects written quickly with AI help ("vibe-coded").
 
-**[Kontrol listesini aç →](guvenlik-kontrol-listesi.md)**
+**[Open the checklist in English →](skills/guvenlik-kontrolu/references/checklist.md)** · [Türkçe](guvenlik-kontrol-listesi.md)
 
-## Neleri kapsıyor?
+## What does it cover?
 
-| Alan | Kontroller |
+| Area | Checks |
 |---|---|
-| Yetki ve kimlik | Admin sayfası, URL'deki id, admin olarak kayıt, giriş kodu |
-| Ödeme ve sipariş | Fiyat, eksi adet, ödeme webhook'u, kupon |
-| Gizli bilgiler | API anahtarı, `.env` dosyası |
-| Girdi ve içerik | XSS, dosya yükleme, SQL injection |
-| Yapay zekâ | Prompt injection |
+| Access and identity | Admin page, id in the URL, signing up as admin, login attempts |
+| Payments and orders | Price, negative quantity, payment webhook, coupon |
+| Secrets | API key, `.env` file |
+| Input and content | XSS, file upload, SQL and NoSQL injection |
+| AI | Prompt injection |
 
-Her maddede sorun, çözüm ve kendi uygulamanda deneyebileceğin bir test var. Bazılarında kısa kod örneği de bulunur.
+Each check explains the problem, the fix and a test you can try on your own app. Some also include a short code example.
 
-## Nasıl kullanılır?
+## How to use it
 
-**Elle:** Listenin sonundaki "Yayına almadan önce" bölümünü sırayla işaretle. Önce kritik maddeleri bitir.
+**By hand:** Go through the 14 checks one by one. The Turkish version ends with a list you can tick off, with the critical items first.
 
-**Kod asistanıyla:** `guvenlik-kontrol-listesi.md` dosyasını projene kopyala, ardından dosyadaki hazır istemi asistanına ver.
+**With a coding assistant:** Copy the checklist into your project and ask your assistant to review the code against it. The Turkish version includes a ready-made prompt.
 
-**Claude Code skill'i olarak:** [skills/guvenlik-kontrolu](skills/guvenlik-kontrolu) klasörünü kişisel skill klasörüne kopyala.
+**As a Claude Code skill:** Copy the [skills/guvenlik-kontrolu](skills/guvenlik-kontrolu) folder into your personal skills folder.
 
-macOS, Linux veya Git Bash:
+macOS, Linux or Git Bash:
 
 ```bash
 git clone https://github.com/mammiman/guvenlik-kontrol-listesi.git
@@ -40,11 +40,10 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force guvenlik-kontrol-listesi\skills\guvenlik-kontrolu "$HOME\.claude\skills\"
 ```
 
-Ardından projende `/guvenlik-kontrolu` yaz. Skill, ilgili kod yazılırken kendiliğinden de devreye girebilir. Talimatları İngilizcedir, raporu ise senin dilinde yazar.
+Then type `/guvenlik-kontrolu` in your project ("güvenlik kontrolü" is Turkish for "security check"). The skill can also start on its own while related code is being written. It writes its report in your language.
 
-Testleri yalnızca kendi uygulamanda veya açık izin aldığın sistemlerde yap.
+Run the tests only on your own app or on systems you have explicit permission to test.
 
-## Sınırları
+## Limits
 
-Bu liste bir başlangıç noktasıdır, tam bir güvenlik denetiminin yerini tutmaz. Kod örnekleri yol göstermek içindir, projene uyarlayıp test etmelisin.
-
+This list is a starting point and does not replace a full security audit. The code examples are for guidance, so adapt them to your project and test them.
