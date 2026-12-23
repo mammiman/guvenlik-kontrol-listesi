@@ -28,6 +28,3 @@ Testleri yalnızca kendi uygulamanda veya açık izin aldığın sistemlerde yap
 
 Bu liste bir başlangıç noktasıdır, tam bir güvenlik denetiminin yerini tutmaz. Kod örnekleri yol göstermek içindir, projene uyarlayıp test etmelisin.
 
-## Kaynak
-
-14 madde, [@nataindata'nın Instagram Reels'ine](https://www.instagram.com/reels/DhGi2o2tov5/) dayanıyor. Test adımları, kod örnekleri, öncelik sırası ve ek notlar bu depo için yazıldı.
