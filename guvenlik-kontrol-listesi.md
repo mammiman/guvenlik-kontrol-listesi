@@ -2,8 +2,6 @@
 
 Yapay zekâ yardımıyla hızlıca yazılmış ("vibe-coded") uygulamalarda sık görülen 14 açık, çözümleri ve test yöntemleri.
 
-**Kaynak:** [@nataindata, Instagram Reels](https://www.instagram.com/reels/DhGi2o2tov5/), 18 Aralık 2026, 15 saniye.
-Saldırı listesi videodaki yazılardan, çözümlerin özü gönderi açıklamasından alındı. Test adımları, kod örnekleri, öncelik sırası ve "Ek" notları bu belge için eklendi.
 
 ## Ana fikir
 
